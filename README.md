@@ -2,11 +2,11 @@
 
 A research workspace prototype that keeps experiments, training curves, datasets, meeting decisions and project history connected.
 
-**[Open the GitHub Pages demo](https://JiacongXu666.github.io/hci-research-workspace/)**
+**Deployment status:** Source code and the prebuilt static site are uploaded. Pages is currently disabled in this repository to avoid inheriting the account’s personal domain. The static build is ready for deployment under a separate GitHub account or organization.
 
 ## GitHub Pages demo
 
-The hosted site runs entirely in your browser. You can explore the sample projects, compare training curves, create projects and experiments, register datasets, schedule meetings, edit notes, record decisions and complete action items.
+The static demo runs entirely in your browser. You can explore the sample projects, compare training curves, create projects and experiments, register datasets, schedule meetings, edit notes, record decisions and complete action items.
 
 Changes are saved in **this browser's local storage**. They persist across refreshes but are not shared with other people or devices. Clearing the site's browser data restores the original samples. No API keys, live runtime data or credentials are published.
 
@@ -50,17 +50,17 @@ Copy your local API key from the running app's **API key & SDK** page. The SDK s
 
 ## Update the website
 
-GitHub Pages publishes the prebuilt site in `main / docs`. Source code and the matching static site are kept together in this repository, so GitHub does not need to run Node or an API server.
+GitHub Pages can publish the prebuilt site in `main / docs`. Publishing is currently disabled for this repository. Source code and the matching static site are kept together in this repository, so GitHub does not need to run Node or an API server.
 
-After editing the source, update the site with one command from the repository root:
+After a separate deployment repository is configured, update its site with one command from that repository’s root:
 
 ```bash
 npm --prefix web run deploy
 ```
 
-This type-checks and builds the Pages version, updates `docs/`, commits your repository changes and pushes `main`. GitHub Pages then publishes the update automatically. Run this command when you are ready to publish your changes.
+This type-checks and builds the Pages version, updates `docs/`, commits your repository changes and pushes `main`. If Pages is enabled on that deployment repository, GitHub publishes the update automatically. Run this command when you are ready to publish your changes.
 
-In **Settings → Pages**, the publishing source is **Deploy from a branch → main → /docs**. The **Actions** tab shows the automatic Pages publishing result.
+In the chosen deployment repository, use **Settings → Pages → Deploy from a branch → main → /docs**. The **Actions** tab shows the publishing result. Keep Pages disabled on this repository while its account’s personal site uses a custom domain: GitHub automatically inherits that domain for project sites. See [GitHub’s domain inheritance documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
 
 To build and preview the Pages version locally:
 
