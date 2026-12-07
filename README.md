@@ -2,7 +2,7 @@
 
 A research workspace prototype that keeps experiments, training curves, datasets, meeting decisions and project history connected.
 
-**Deployment status:** Source code and the prebuilt static site are uploaded. Pages is currently disabled in this repository to avoid inheriting the account’s personal domain. The static build is ready for deployment under a separate GitHub account or organization.
+**Live demo:** [Open Research Workspace — Version D](https://www.jiacongxu.net/hci-research-workspace/)
 
 ## GitHub Pages demo
 
@@ -14,7 +14,7 @@ Live Python SDK logging requires the included local Node server. The Pages demo 
 
 ## Run the full workspace locally
 
-Requires Node.js 18+ (Node.js 22 is used for deployment).
+Requires Node.js 18+.
 
 ```bash
 git clone https://github.com/JiacongXu666/hci-research-workspace.git
@@ -50,17 +50,17 @@ Copy your local API key from the running app's **API key & SDK** page. The SDK s
 
 ## Update the website
 
-GitHub Pages can publish the prebuilt site in `main / docs`. Publishing is currently disabled for this repository. Source code and the matching static site are kept together in this repository, so GitHub does not need to run Node or an API server.
+GitHub Pages publishes the prebuilt site from `main / docs`. Source code and the matching static site are kept together in this repository, so GitHub does not need to run Node or an API server.
 
-After a separate deployment repository is configured, update its site with one command from that repository’s root:
+After editing Version D, update the site with one command from this repository’s root:
 
 ```bash
 npm --prefix web run deploy
 ```
 
-This type-checks and builds the Pages version, updates `docs/`, commits your repository changes and pushes `main`. If Pages is enabled on that deployment repository, GitHub publishes the update automatically. Run this command when you are ready to publish your changes.
+This type-checks and builds the Pages version, runs the browser-demo data tests, updates `docs/`, commits your repository changes and pushes `main`. GitHub publishes the update automatically. Run this command when you are ready to publish your changes.
 
-In the chosen deployment repository, use **Settings → Pages → Deploy from a branch → main → /docs**. The **Actions** tab shows the publishing result. Keep Pages disabled on this repository while its account’s personal site uses a custom domain: GitHub automatically inherits that domain for project sites. See [GitHub’s domain inheritance documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
+The repository uses **Settings → Pages → Deploy from a branch → main → /docs**. The **Actions** tab shows the publishing result. This project inherits the personal site's existing domain and is served at `https://www.jiacongxu.net/hci-research-workspace/`; the personal site's settings are unchanged. See [GitHub’s domain inheritance documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
 
 To build and preview the Pages version locally:
 
