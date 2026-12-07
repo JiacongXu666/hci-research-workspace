@@ -45,7 +45,9 @@ test('published samples contain no credentials and curves match the sample summa
   const sample = fixture.projects[0].experiments.find((e) => e.id === 'Exp-08');
   assert.ok(Object.keys(series).length >= 3);
   for (const [key, points] of Object.entries(series)) assert.equal(points.at(-1)[1], sample.run.summary[key]);
-  await assert.rejects(request('GET', '/keys/me'), /local server/);
+  const { key, member } = await request('GET', '/keys/me');
+  assert.match(key, /^rw_demo_/);
+  assert.equal(member.id, fixture.signedIn);
 });
 
 test('project, dataset and experiment edits survive a fresh browser client', async () => {

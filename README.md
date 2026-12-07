@@ -10,7 +10,7 @@ The static demo runs entirely in your browser. You can explore the sample projec
 
 Changes are saved in **this browser's local storage**. They persist across refreshes but are not shared with other people or devices. Clearing the site's browser data restores the original samples. No API keys, live runtime data or credentials are published.
 
-Live Python SDK logging requires the included local Node server. The Pages demo explains this on its API key & SDK page and includes sample curves instead.
+Live Python SDK logging requires the included local Node server. The Pages demo preserves the local **API key & SDK** interface for presentation, using a nonfunctional placeholder key and `http://localhost:5176` in its login command. Sample training curves are included; no real credentials are published.
 
 ## Run the full workspace locally
 

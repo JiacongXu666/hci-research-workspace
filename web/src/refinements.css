@@ -127,8 +127,14 @@ a.note:hover { border-color: var(--color-border-strong); background: var(--color
 .demo-notice { display: flex; align-items: flex-start; gap: 8px; padding: 10px 32px; color: var(--color-text-secondary); background: var(--color-surface); border-bottom: 1px solid var(--color-border); font-size: 12px; line-height: 18px; }
 .demo-notice svg { flex: none; margin-top: 1px; }
 .demo-notice strong { color: var(--color-text); font-weight: 500; }
-.sdk-demo-info { max-width: 760px; line-height: 24px; }
-.sdk-demo-info .btn { width: fit-content; }
+.sdk-key-help { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; }
+.sdk-key-help > svg { flex: none; margin-top: 2px; }
+.sdk-key-help > span { min-width: 0; }
+@media (max-width: 600px) {
+  .sdk-key { flex-wrap: wrap; }
+  .sdk-key > code { flex-basis: 100%; }
+  .sdk-key > .btn:first-of-type { margin-left: auto; }
+}
 .ai-panel { width: min(440px, 100vw); }
 .ai-panel__foot { background: var(--color-surface); }
 .suggest { line-height: 21px; }

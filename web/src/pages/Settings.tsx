@@ -21,29 +21,16 @@ export function SettingsPage() {
   const { project, experiments, datasets } = useStore();
   const [key, setKey] = useState<string | null>(null);
   const [show, setShow] = useState(false);
-  const host = `${window.location.protocol}//${window.location.host}`;
+  const host = IS_DEMO ? 'http://localhost:5176' : `${window.location.protocol}//${window.location.host}`;
 
   useEffect(() => {
-    if (IS_DEMO) return;
     api.myKey().then((r) => setKey(r.key));
   }, []);
-
-  if (IS_DEMO) return (
-    <Page crumbs={[{ label: 'API key & SDK' }]} title="API key & SDK">
-      <PageHeader title="Connect your training code" subtitle="The live SDK is available when you run the workspace server locally." />
-      <section className="card stack-2 sdk-demo-info">
-        <h2 className="t-h3">You’re exploring the browser demo</h2>
-        <p>This version includes sample training curves and lets you create projects, experiments, datasets and meetings. Your changes stay in this browser.</p>
-        <p>To stream metrics from Python and share a workspace through the API, clone the repository and start the included Node server. The local app provides your API key and setup steps.</p>
-        <a className="btn btn--primary" href="https://github.com/JiacongXu666/hci-research-workspace#run-the-full-workspace-locally" target="_blank" rel="noreferrer">Local setup instructions</a>
-      </section>
-    </Page>
-  );
 
   const masked = key ? `${key.slice(0, 7)}${'•'.repeat(20)}${key.slice(-4)}` : 'Loading…';
 
   return (
-    <Page crumbs={[{ label: 'API key & SDK' }]} title="API key & SDK">
+    <Page crumbs={[{ label: 'API key & SDK' }]} title="API key & SDK" showDemoNotice={false}>
       <PageHeader
         title="API key & SDK"
         subtitle="Log experiments, lineage and training curves straight from your training code. Nothing to fill in here afterwards."
@@ -57,7 +44,7 @@ export function SettingsPage() {
             <p className="t-small muted" style={{ margin: '4px 0 12px' }}>
               Runs logged with this key are recorded as yours.
             </p>
-            <div className="path">
+            <div className="path sdk-key">
               <code aria-label={show ? 'API key' : 'API key, hidden'}>{show ? key : masked}</code>
               <button
                 type="button"
@@ -70,9 +57,10 @@ export function SettingsPage() {
               </button>
               {key && <CopyButton text={key} />}
             </div>
-            <p className="t-small muted row" style={{ gap: 6, marginTop: 8 }}>
-              <ShieldAlert size={14} aria-hidden="true" /> Keep it out of shared code and notebooks. Use{' '}
-              <code className="mono">rw login</code> or the <code className="mono">RW_API_KEY</code> variable instead.
+            <p className="t-small muted sdk-key-help">
+              <ShieldAlert size={14} aria-hidden="true" />
+              <span>Keep it out of shared code and notebooks. Use{' '}
+                <code className="mono">rw login</code> or the <code className="mono">RW_API_KEY</code> variable instead.</span>
             </p>
           </section>
 

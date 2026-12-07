@@ -323,11 +323,13 @@ function ArchivedBanner() {
 export function Page({
   crumbs,
   showBack = true,
+  showDemoNotice = true,
   title,
   children,
 }: {
   crumbs: Crumb[];
   showBack?: boolean;
+  showDemoNotice?: boolean;
   title: string;
   children: ReactNode;
 }) {
@@ -338,7 +340,7 @@ export function Page({
   return (
     <>
       <TopBar crumbs={crumbs} showBack={showBack} />
-      <DemoNotice />
+      {showDemoNotice && <DemoNotice />}
       <ArchivedBanner />
       <main className="page" id="content" tabIndex={-1}>
         {children}

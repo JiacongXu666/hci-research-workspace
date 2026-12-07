@@ -67,8 +67,9 @@ export async function demoRequest<T>(method: string, route: string, body?: unkno
     const fresh = { ...structuredClone(await seed()), today: localDate() };
     save(fresh);
     result = { ok: true };
-  } else if (parts[0] === 'keys') {
-    fail('GitHub Pages is an interactive browser demo. Start the local server to use API keys and the Python SDK.');
+  } else if (method === 'GET' && url.pathname === '/keys/me') {
+    // Presentation-only placeholder; never copy a real local-server credential into the static site.
+    result = { key: 'rw_demo_local_workspace_000000000000', member: state.people.find((p) => p.id === state.signedIn) };
   } else if (method === 'POST' && parts.length === 1 && parts[0] === 'projects') {
     const name = String(input.name ?? '').trim();
     if (!name || name.length > 60 || !slug(name)) fail('Use a project name of 1–60 characters with letters or numbers.', 'name');
