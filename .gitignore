@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+web/server/data/
+web/public/demo/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.env*
+!.env.example
