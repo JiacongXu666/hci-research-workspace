@@ -135,8 +135,23 @@ a.note:hover { border-color: var(--color-border-strong); background: var(--color
   .sdk-key > code { flex-basis: 100%; }
   .sdk-key > .btn:first-of-type { margin-left: auto; }
 }
-.ai-panel { width: min(440px, 100vw); }
-.ai-panel__foot { background: var(--color-surface); }
+.ai-panel { width: min(480px, 100vw); height: 100dvh; }
+.ai-panel__head { min-height: var(--topbar-h); }
+.ai-panel__title { min-width: 0; }
+.ai-panel__title > svg { flex: none; }
+.ai-panel__title > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ai-panel__body { min-height: 0; overscroll-behavior: contain; }
+.ai-panel__foot { background: var(--color-surface); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.chat-composer { padding: 12px; border: 1px solid var(--color-border-strong); border-radius: 12px; background: var(--color-bg); }
+.chat-composer:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-accent-tint); }
+.chat-composer textarea { display: block; width: 100%; min-height: 48px; max-height: 144px; padding: 0; border: 0; outline: none; box-shadow: none; resize: none; background: transparent; color: var(--color-text); font: inherit; line-height: 22px; }
+.chat-composer textarea::placeholder { color: var(--color-text-secondary); }
+.chat-composer__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.chat-keyboard-hint { font-size: 10px; line-height: 15px; }
+.chat-composer__actions .btn { flex: none; }
+.msg-user { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg-ai { overflow-wrap: anywhere; }
+.msg-ai__sources .chip { max-width: 100%; white-space: normal; text-align: left; }
 .suggest { line-height: 21px; }
 .toasts { max-width: calc(100vw - 32px); }
 .toast { min-width: 0; overflow-wrap: anywhere; }

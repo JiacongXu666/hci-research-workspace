@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Loader2, ServerCrash } from 'lucide-react';
 import { api, subscribe, type ExperimentPatch, type LabState, type MeetingPatch, type ProjectData } from './api';
-import type { Dataset, Experiment, Meeting, Person, Role } from './data/content';
+import type { AIScript, Dataset, Experiment, Meeting, Person, Role } from './data/content';
 
 /**
  * Version C store, in two layers:
@@ -215,7 +215,7 @@ interface Store {
   isLead: boolean;
   toasts: Toast[];
   aiOpen: boolean;
-  aiThread: string[];
+  aiThread: AIScript[];
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
   highlight: string | null;
@@ -233,7 +233,7 @@ interface Store {
   toast: (message: string, action?: Toast['action']) => void;
   dismissToast: (id: number) => void;
   setAiOpen: (open: boolean) => void;
-  askAI: (questionId: string) => void;
+  askAI: (message: AIScript) => void;
   clearHighlight: () => void;
 }
 
@@ -244,7 +244,7 @@ export function ProjectScope({ pid, children, fallback }: { pid: string; childre
   const lab = useLab();
   const [aiOpen, setAiOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [aiThread, setAiThread] = useState<string[]>([]);
+  const [aiThread, setAiThread] = useState<AIScript[]>([]);
   const [highlight, setHighlight] = useState<string | null>(null);
   const data = lab.projects.find((p) => p.id === pid);
 
@@ -308,7 +308,7 @@ export function ProjectScope({ pid, children, fallback }: { pid: string; childre
     },
     [pid, lab],
   );
-  const askAI = useCallback((qid: string) => setAiThread((t) => [...t, qid]), []);
+  const askAI = useCallback((message: AIScript) => setAiThread((thread) => [...thread, message]), []);
   const clearHighlight = useCallback(() => setHighlight(null), []);
 
   const value = useMemo<Store | null>(() => {

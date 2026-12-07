@@ -279,7 +279,7 @@ function TopBar({ crumbs, showBack }: { crumbs: Crumb[]; showBack: boolean }) {
         <ThemeMenu />
         <button type="button" className="btn btn--secondary btn--ai" onClick={() => setAiOpen(true)} aria-haspopup="dialog" aria-label="Open project assistant">
           <Sparkles size={16} aria-hidden="true" />
-          <span className="assistant-trigger-label">Project assistant</span>
+          <span className="assistant-trigger-label">Ask AI</span>
         </button>
       </div>
     </header>

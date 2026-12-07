@@ -81,7 +81,7 @@ The preview opens under `/hci-research-workspace/`. `build:pages` creates saniti
 - **Responsive lists:** core/all-column controls and horizontal scrolling prevent clipped data. Below 900px, project navigation becomes a keyboard-accessible drawer.
 - **Predictable input:** text fields accept normal typing; examples require an explicit action. Recording a decision requires the user's reason.
 - **Current dates:** upcoming meetings use actual dates, start times and durations. New records are dated when they are created.
-- **Sourced assistant:** guided summaries use the project's current records and link to their sources, with no simulated free-text input.
+- **AI chat demo:** a complete conversation panel supports typed questions, suggested prompts, sending and reply states, follow-up questions and source links. Local demo replies use the project's current records; no external AI service or credentials are required.
 - **Clear disclosure:** the code example uses a separate chevron, pointing down when collapsed and up when expanded, with native mouse and keyboard behavior.
 
 ## Project layout
